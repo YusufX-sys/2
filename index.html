@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<h1 id="selam">Selamun Aleyküm</h1>
+<button id="b">Bana Tıkla!</button>
+<p id="skor">Tıklama:</p>
+<style>
+#selam{
+place-items: center;
+font-size: 70px;
+test-align: center;
+width: 100%
+top: 10px
+}
+body{
+background: blue;
+transition: 2s;
+height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+position: relative;
+}
+#b{
+width: 200px;
+height: 100px;
+font-size: 40px;
+cursor: pointer;
+border-radius: 30px;
+transition: 0.5s;
+}
+#skor{
+position: absolute;
+font-size: 40px;
+top: 10px;
+left: 10px;
+</style>
+<script>
+let renkler = ["blue", "green", "red", "pink", "white", "black"];
+let yazi = document.getElementById("skor")
+let skor = 0;
+let buton = document.getElementById("b");
+buton.addEventListener("mouseover", function(){
+buton.style.backgroundColor = "white";
+buton.style.color = "black";
+})
+buton.addEventListener("mouseout", function(){
+buton.style.backgroundColor = "black";
+buton.style.color = "white";
+})
+buton.addEventListener("click", function(){
+skor += 1;
+yazi.innerText = `Tıklama: ${skor}`;
+})
+setInterval(() => {
+let renk = renkler[Math.floor(Math.random() * renkler.length)];
+document.body.style.backgroundColor = renk;
+}, 3000);
+</script>
